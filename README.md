@@ -23,6 +23,7 @@ dashboards and operator panels, the HMI preset of a machine, to and from it.
 | Android | [Google Play](https://play.google.com/store/apps/details?id=net.linekeeper.plc_dashboard) |
 | User documentation | [LineKeeper docs: LK Go](https://github.com/LnKeep/linekeeper-docs/blob/main/docs/lk-go.md) |
 | LK On, the device | [lnkeep.tech/on](https://lnkeep.tech/on), docs: [LineKeeper docs: LK On](https://github.com/LnKeep/linekeeper-docs/blob/main/docs/lk-on.md) |
+| Release news | [lnkeep.tech/updates](https://lnkeep.tech/updates?utm_source=github&utm_medium=readme&utm_campaign=lk-go): LK On early access and new releases, at most one email a month |
 | Sister project | [LK Up](https://github.com/LnKeep/lk-up), a free maintenance system (CMMS) for plants; shares no code with LK Go |
 
 ## Repository layout
