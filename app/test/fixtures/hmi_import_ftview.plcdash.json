@@ -1,0 +1,81 @@
+{
+  "type": "plc-dashboard-profile",
+  "version": 2,
+  "profile": {
+    "id": "imported",
+    "name": "MainScreen.xml",
+    "isDemo": false,
+    "plcs": [
+      {
+        "id": "plc1",
+        "name": "PLC",
+        "host": "",
+        "slot": 0,
+        "protocol": "eip",
+        "addresses": []
+      }
+    ],
+    "widgets": [],
+    "panel": [
+      {
+        "id": "imp0_0",
+        "tag": "Start_PB",
+        "kind": "pulse",
+        "plcId": "plc1",
+        "label": "START"
+      },
+      {
+        "id": "imp0_1",
+        "tag": "Stop_PB",
+        "kind": "toggle",
+        "plcId": "plc1",
+        "label": "STOP LINE"
+      },
+      {
+        "id": "imp0_2",
+        "tag": "Tank.Level",
+        "kind": "number",
+        "plcId": "plc1",
+        "label": "Tank level",
+        "min": 0.0,
+        "max": 100.0
+      },
+      {
+        "id": "imp0_3",
+        "tag": "Speed_SP",
+        "kind": "input",
+        "plcId": "plc1",
+        "label": "Speed setpoint"
+      },
+      {
+        "id": "imp0_4",
+        "tag": "Fault_Word",
+        "kind": "status",
+        "plcId": "plc1",
+        "label": "Fault",
+        "messages": {
+          "0": "OK",
+          "1": "FAULT"
+        }
+      },
+      {
+        "id": "imp0_5",
+        "tag": "Air_Pressure",
+        "kind": "gauge",
+        "plcId": "plc1",
+        "label": "PressureBar"
+      },
+      {
+        "id": "imp0_6",
+        "tag": "Tank.Level",
+        "kind": "trend",
+        "plcId": "plc1",
+        "label": "LevelTrend"
+      }
+    ],
+    "dashboardPages": [],
+    "panelPages": [
+      "MainScreen"
+    ]
+  }
+}

@@ -1,0 +1,1565 @@
+{
+ "_about": "Canonical examples for the LK Go gateway source (docs/LKGO_SOURCE_CONTRACT.md). source=captured: real output of app.py at 875f9b5 in emulator mode (throwaway DB, no InfluxDB, client 127.0.0.1). source=derived: the release-1 change applied to a captured shape. Timestamps of alarm events are naive ISO-8601 in UTC; history points carry +00:00. source=\"captured (tests/test_lkgo_examples.py)\": captured later from the same app by that test, which fails when the app answers differently (refresh with: python3 tests/test_lkgo_examples.py --write). A _note says what a shortened request stands for.",
+ "login_viewer": {
+  "source": "derived",
+  "request": {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "body": {
+    "role": "viewer",
+    "password": "viewer-password"
+   }
+  },
+  "status": 200,
+  "body": {
+   "token": "hI4zCakYbnrZ3RbA25Bo0kVwBi9dlb2eH2-8ffQiFmA",
+   "role": "viewer"
+  }
+ },
+ "login_wrong_password": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "body": {
+    "role": "engineer",
+    "password": "wrong"
+   }
+  },
+  "status": 401,
+  "body": {
+   "detail": "Invalid password"
+  }
+ },
+ "login_viewer_disabled": {
+  "source": "derived",
+  "request": {
+   "method": "POST",
+   "path": "/api/auth/login",
+   "body": {
+    "role": "viewer",
+    "password": "anything"
+   }
+  },
+  "status": 401,
+  "body": {
+   "detail": "Viewer access is turned off on this device"
+  }
+ },
+ "login_rate_limited": {
+  "source": "derived",
+  "request": {
+   "method": "POST",
+   "path": "/api/auth/login"
+  },
+  "status": 429,
+  "headers": {
+   "Retry-After": "42"
+  },
+  "body": {
+   "detail": "Too many sign-in attempts. Try again in 42 s."
+  }
+ },
+ "auth_check_viewer": {
+  "source": "derived",
+  "request": {
+   "method": "GET",
+   "path": "/api/auth/check"
+  },
+  "status": 200,
+  "body": {
+   "ok": true,
+   "role": "viewer",
+   "origin": "vpn"
+  }
+ },
+ "health": {
+  "source": "captured + device_id",
+  "request": {
+   "method": "GET",
+   "path": "/api/health"
+  },
+  "status": 200,
+  "body": {
+   "status": "ok",
+   "version": "unknown",
+   "device_id": "6f1c2a9e-4b7d-4c1e-9a53-2d8e0f7b1c44",
+   "plc": {
+    "status": "emulator",
+    "ip": "EMULATOR",
+    "cache_age_sec": 0.1
+   },
+   "influx": {
+    "available": false,
+    "error": null
+   },
+   "sqlite": {
+    "ok": true,
+    "error": null
+   },
+   "collector": {
+    "running": true,
+    "recording": true,
+    "points": 48,
+    "last_error": null
+   },
+   "disk": {
+    "total_gb": 228.3,
+    "free_gb": 17.9,
+    "free_pct": 7.8
+   },
+   "machine_profile": 2,
+   "advanced_protocols": false,
+   "hardware": {
+    "model": "unknown"
+   }
+  }
+ },
+ "browse_tags": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/tags"
+  },
+  "status": 200,
+  "body": {
+   "tags": {
+    "BOOL": [
+     {
+      "name": "EMU_BOOL",
+      "type": "BOOL",
+      "value": "1"
+     },
+     {
+      "name": "Machine_Start_PB",
+      "type": "BOOL",
+      "value": "0"
+     },
+     {
+      "name": "Machine_Stop_PB",
+      "type": "BOOL",
+      "value": "0"
+     },
+     {
+      "name": "Conveyor_Running",
+      "type": "BOOL",
+      "value": "1"
+     },
+     {
+      "name": "Drive_Fault",
+      "type": "BOOL",
+      "value": "0"
+     },
+     {
+      "name": "Auto_Mode",
+      "type": "BOOL",
+      "value": "1"
+     },
+     {
+      "name": "Gate_Extend_Cmd",
+      "type": "BOOL",
+      "value": "0"
+     },
+     {
+      "name": "Gate_Extended",
+      "type": "BOOL",
+      "value": "0"
+     },
+     {
+      "name": "Gate_Retracted",
+      "type": "BOOL",
+      "value": "0"
+     },
+     {
+      "name": "PE_Bottle_Present",
+      "type": "BOOL",
+      "value": "1"
+     }
+    ],
+    "DINT": [
+     {
+      "name": "EMU_DINT",
+      "type": "DINT",
+      "value": "30",
+      "hex": "0x0000001E",
+      "bits": [
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "num_bits": 32
+     },
+     {
+      "name": "Drive_Fault_Code",
+      "type": "DINT",
+      "value": "0",
+      "hex": "0x00000000",
+      "bits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "num_bits": 32
+     },
+     {
+      "name": "Cycle_Step",
+      "type": "DINT",
+      "value": "0",
+      "hex": "0x00000000",
+      "bits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "num_bits": 32
+     },
+     {
+      "name": "Prog_No",
+      "type": "DINT",
+      "value": "0",
+      "hex": "0x00000000",
+      "bits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "num_bits": 32
+     },
+     {
+      "name": "Prog_Last",
+      "type": "DINT",
+      "value": "0",
+      "hex": "0x00000000",
+      "bits": [
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0,
+       0
+      ],
+      "num_bits": 32
+     }
+    ],
+    "REAL": [
+     {
+      "name": "EMU_REAL",
+      "type": "REAL",
+      "value": "7.5000"
+     },
+     {
+      "name": "Line_Speed",
+      "type": "REAL",
+      "value": "47.5000"
+     }
+    ],
+    "SINT": [],
+    "INT": [],
+    "LINT": [],
+    "STRING": [],
+    "TIMER": [],
+    "COUNTER": [],
+    "BOOL_ARRAY": [],
+    "SINT_ARRAY": [],
+    "INT_ARRAY": [],
+    "DINT_ARRAY": [],
+    "LINT_ARRAY": [],
+    "REAL_ARRAY": [],
+    "STRING_ARRAY": [],
+    "TIMER_ARRAY": [
+     {
+      "name": "Step_Timers",
+      "type": "TIMER",
+      "is_array": true,
+      "array_size": 2,
+      "value": "[2 elements]",
+      "elements": [
+       {
+        "name": "Step_Timers[0]",
+        "index": 0,
+        "display_name": "[0]",
+        "type": "TIMER",
+        "value": "N/A",
+        "fields": [
+         {
+          "name": "Step_Timers[0].PRE",
+          "display_name": "PRE",
+          "desc": "Preset",
+          "type": "DINT",
+          "value": "500"
+         },
+         {
+          "name": "Step_Timers[0].ACC",
+          "display_name": "ACC",
+          "desc": "Accumulated",
+          "type": "DINT",
+          "value": "0"
+         },
+         {
+          "name": "Step_Timers[0].EN",
+          "display_name": "EN",
+          "desc": "Enabled",
+          "type": "BOOL",
+          "value": "0"
+         },
+         {
+          "name": "Step_Timers[0].TT",
+          "display_name": "TT",
+          "desc": "Timing",
+          "type": "BOOL",
+          "value": "0"
+         },
+         {
+          "name": "Step_Timers[0].DN",
+          "display_name": "DN",
+          "desc": "Done",
+          "type": "BOOL",
+          "value": "0"
+         }
+        ]
+       },
+       {
+        "name": "Step_Timers[1]",
+        "index": 1,
+        "display_name": "[1]",
+        "type": "TIMER",
+        "value": "N/A",
+        "fields": [
+         {
+          "name": "Step_Timers[1].PRE",
+          "display_name": "PRE",
+          "desc": "Preset",
+          "type": "DINT",
+          "value": "2500"
+         },
+         {
+          "name": "Step_Timers[1].ACC",
+          "display_name": "ACC",
+          "desc": "Accumulated",
+          "type": "DINT",
+          "value": "0"
+         },
+         {
+          "name": "Step_Timers[1].EN",
+          "display_name": "EN",
+          "desc": "Enabled",
+          "type": "BOOL",
+          "value": "0"
+         },
+         {
+          "name": "Step_Timers[1].TT",
+          "display_name": "TT",
+          "desc": "Timing",
+          "type": "BOOL",
+          "value": "0"
+         },
+         {
+          "name": "Step_Timers[1].DN",
+          "display_name": "DN",
+          "desc": "Done",
+          "type": "BOOL",
+          "value": "0"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "COUNTER_ARRAY": [],
+    "UDT_ARRAY": [
+     {
+      "name": "Recipes",
+      "type": "RECIPE",
+      "is_array": true,
+      "array_size": 3,
+      "value": "[3 elements]",
+      "elements": [
+       {
+        "name": "Recipes[0]",
+        "index": 0,
+        "display_name": "[0]",
+        "type": "RECIPE",
+        "value": "N/A",
+        "fields": [
+         {
+          "name": "Recipes[0].Extend_ms",
+          "display_name": "Extend_ms",
+          "desc": "",
+          "type": "DINT",
+          "value": "500"
+         },
+         {
+          "name": "Recipes[0].Dwell_ms",
+          "display_name": "Dwell_ms",
+          "desc": "",
+          "type": "DINT",
+          "value": "2500"
+         }
+        ]
+       },
+       {
+        "name": "Recipes[1]",
+        "index": 1,
+        "display_name": "[1]",
+        "type": "RECIPE",
+        "value": "N/A",
+        "fields": [
+         {
+          "name": "Recipes[1].Extend_ms",
+          "display_name": "Extend_ms",
+          "desc": "",
+          "type": "DINT",
+          "value": "800"
+         },
+         {
+          "name": "Recipes[1].Dwell_ms",
+          "display_name": "Dwell_ms",
+          "desc": "",
+          "type": "DINT",
+          "value": "2000"
+         }
+        ]
+       },
+       {
+        "name": "Recipes[2]",
+        "index": 2,
+        "display_name": "[2]",
+        "type": "RECIPE",
+        "value": "N/A",
+        "fields": [
+         {
+          "name": "Recipes[2].Extend_ms",
+          "display_name": "Extend_ms",
+          "desc": "",
+          "type": "DINT",
+          "value": "300"
+         },
+         {
+          "name": "Recipes[2].Dwell_ms",
+          "display_name": "Dwell_ms",
+          "desc": "",
+          "type": "DINT",
+          "value": "3000"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "UDT": [],
+    "IO": [
+     {
+      "name": "Local:1:I",
+      "type": "AB:1756_IB16:I:0",
+      "value": "N/A"
+     },
+     {
+      "name": "Local:2:O",
+      "type": "AB:1756_OB16:O:0",
+      "value": "N/A"
+     }
+    ],
+    "MODULE": []
+   },
+   "last_update": "2026-10-03T23:37:36.439845"
+  }
+ },
+ "browse_tags_no_plc": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/tags"
+  },
+  "status": 400,
+  "body": {
+   "detail": "No PLC connection"
+  }
+ },
+ "browse_tags_loading": {
+  "source": "code (app.py:2760)",
+  "request": {
+   "method": "GET",
+   "path": "/api/tags"
+  },
+  "status": 503,
+  "body": {
+   "detail": "Loading data…"
+  }
+ },
+ "io_modules": {
+  "source": "derived from _emulator_io_modules() (same shape as scan_io_modules), trimmed to 4 channels",
+  "request": {
+   "method": "GET",
+   "path": "/api/io"
+  },
+  "status": 200,
+  "body": [
+   {
+    "slot": 1,
+    "name": "Local:1",
+    "has_input": true,
+    "has_output": false,
+    "inputs": [
+     {
+      "channel": 0,
+      "tag": "Local:1:I.Data.0",
+      "value": 1,
+      "fault": 0
+     },
+     {
+      "channel": 1,
+      "tag": "Local:1:I.Data.1",
+      "value": 0,
+      "fault": 0
+     },
+     {
+      "channel": 2,
+      "tag": "Local:1:I.Data.2",
+      "value": 0,
+      "fault": 0
+     },
+     {
+      "channel": 3,
+      "tag": "Local:1:I.Data.3",
+      "value": 1,
+      "fault": 0
+     }
+    ],
+    "outputs": [],
+    "analog_inputs": [],
+    "analog_outputs": [],
+    "input_type": "AB:1756_IB16:I:0",
+    "input_word": "Local:1:I.Data"
+   },
+   {
+    "slot": 2,
+    "name": "Local:2",
+    "has_input": false,
+    "has_output": true,
+    "inputs": [],
+    "outputs": [
+     {
+      "channel": 0,
+      "tag": "Local:2:O.Data.0",
+      "value": 1,
+      "fault": 0
+     },
+     {
+      "channel": 1,
+      "tag": "Local:2:O.Data.1",
+      "value": 0,
+      "fault": 0
+     },
+     {
+      "channel": 2,
+      "tag": "Local:2:O.Data.2",
+      "value": 0,
+      "fault": 0
+     },
+     {
+      "channel": 3,
+      "tag": "Local:2:O.Data.3",
+      "value": 0,
+      "fault": 0
+     }
+    ],
+    "analog_inputs": [],
+    "analog_outputs": [],
+    "output_type": "AB:1756_OB16:O:0",
+    "output_word": "Local:2:O.Data"
+   }
+  ]
+ },
+ "read": {
+  "source": "derived (values from the captured bg snapshot)",
+  "request": {
+   "method": "POST",
+   "path": "/api/read",
+   "body": {
+    "tags": [
+     "Line_Speed",
+     "Conveyor_Running",
+     "Step_Timers[0].PRE",
+     "EMU_DINT.1",
+     "Local:1:I.Data.3",
+     "Recipes[0]",
+     "No_Such_Tag"
+    ]
+   }
+  },
+  "status": 200,
+  "body": {
+   "status": "emulator",
+   "age_ms": 63,
+   "values": [
+    {
+     "tag": "Line_Speed",
+     "type": "REAL",
+     "value": 47.5
+    },
+    {
+     "tag": "Conveyor_Running",
+     "type": "BOOL",
+     "value": true
+    },
+    {
+     "tag": "Step_Timers[0].PRE",
+     "type": "DINT",
+     "value": 500
+    },
+    {
+     "tag": "EMU_DINT.1",
+     "type": "BOOL",
+     "value": true
+    },
+    {
+     "tag": "Local:1:I.Data.3",
+     "type": "BOOL",
+     "value": true
+    },
+    {
+     "tag": "Recipes[0]",
+     "type": "RECIPE",
+     "error": "not_polled"
+    },
+    {
+     "tag": "No_Such_Tag",
+     "error": "unknown_tag"
+    }
+   ]
+  }
+ },
+ "read_plc_offline": {
+  "source": "derived",
+  "request": {
+   "method": "POST",
+   "path": "/api/read",
+   "body": {
+    "tags": [
+     "Line_Speed"
+    ]
+   }
+  },
+  "status": 503,
+  "body": {
+   "detail": {
+    "code": "plc_offline",
+    "message": "The device is not connected to a PLC."
+   }
+  }
+ },
+ "alarm_events_latest": {
+  "source": "captured + next",
+  "request": {
+   "method": "GET",
+   "path": "/api/alarms/events?limit=50"
+  },
+  "status": 200,
+  "body": {
+   "events": [
+    {
+     "id": 2,
+     "rule_id": 2,
+     "tag_name": "Line_Speed",
+     "rule_name": "Line speed low",
+     "severity": "warning",
+     "message": null,
+     "ts_on": "2026-10-04T06:37:06.536814",
+     "ts_off": null,
+     "value_on": "0.0",
+     "peak_value": "0.0",
+     "acked_by": null,
+     "acked_at": null,
+     "active": true
+    },
+    {
+     "id": 1,
+     "rule_id": 1,
+     "tag_name": "Drive_Fault",
+     "rule_name": "Drive fault",
+     "severity": "critical",
+     "message": "Drive faulted",
+     "ts_on": "2026-10-04T06:32:36.536814",
+     "ts_off": "2026-10-04T06:33:36.536814",
+     "value_on": "1",
+     "peak_value": "1",
+     "acked_by": "operator",
+     "acked_at": "2026-10-04T06:33:06.536814",
+     "active": false
+    }
+   ],
+   "next": 2
+  }
+ },
+ "alarm_events_since": {
+  "source": "derived (rows of the capture)",
+  "request": {
+   "method": "GET",
+   "path": "/api/alarms/events?since_id=1&limit=50"
+  },
+  "status": 200,
+  "body": {
+   "events": [
+    {
+     "id": 2,
+     "rule_id": 2,
+     "tag_name": "Line_Speed",
+     "rule_name": "Line speed low",
+     "severity": "warning",
+     "message": null,
+     "ts_on": "2026-10-04T06:37:06.536814",
+     "ts_off": null,
+     "value_on": "0.0",
+     "peak_value": "0.0",
+     "acked_by": null,
+     "acked_at": null,
+     "active": true
+    }
+   ],
+   "next": 2,
+   "more": false
+  }
+ },
+ "alarm_summary": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/alarms/summary"
+  },
+  "status": 200,
+  "body": {
+   "active": 1,
+   "unacked": 1,
+   "by_severity": {
+    "info": 0,
+    "warning": 1,
+    "critical": 0
+   },
+   "by_machine": {
+    "2": 1
+   },
+   "latest": [
+    {
+     "id": 2,
+     "rule_id": 2,
+     "tag_name": "Line_Speed",
+     "rule_name": "Line speed low",
+     "severity": "warning",
+     "message": null,
+     "ts_on": "2026-10-04T06:37:06.536814",
+     "ts_off": null,
+     "value_on": "0.0",
+     "peak_value": "0.0",
+     "acked_by": null,
+     "acked_at": null,
+     "active": true
+    }
+   ]
+  }
+ },
+ "history_batch": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/data/batch",
+   "body": {
+    "items": [
+     {
+      "tag": "Gate_Extended",
+      "type": "history",
+      "range": "5m",
+      "max_points": 50
+     },
+     {
+      "tag": "Line_Speed",
+      "type": "history",
+      "range": "1h",
+      "max_points": 200
+     },
+     {
+      "tag": "Line_Speed",
+      "type": "nonsense"
+     }
+    ]
+   }
+  },
+  "status": 200,
+  "body": {
+   "results": [
+    [
+     {
+      "time": "2026-10-04T06:37:34.016024+00:00",
+      "value": 1
+     },
+     {
+      "time": "2026-10-04T06:37:36.363041+00:00",
+      "value": 0
+     },
+     {
+      "time": "2026-10-04T06:37:39.016071+00:00",
+      "value": 1
+     },
+     {
+      "time": "2026-10-04T06:37:40.555961+00:00",
+      "value": 1
+     }
+    ],
+    [],
+    {
+     "error": "unknown type: nonsense"
+    }
+   ]
+  },
+  "_note": "item 2 is [] because InfluxDB was not running; numeric history needs InfluxDB, BOOL / I/O history falls back to the event ring"
+ },
+ "write_refused_vpn": {
+  "source": "derived (style of the captured not_whitelisted)",
+  "request": {
+   "method": "POST",
+   "path": "/api/write",
+   "body": {
+    "tag": "Line_Speed",
+    "value": "1"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "vpn_read_only",
+    "message": "Writes are refused over a remote connection (Tailscale or a proxy). Use the device screen or a computer on the plant network."
+   }
+  }
+ },
+ "write_refused_not_whitelisted": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/write"
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_whitelisted",
+    "message": "This tag is not unlocked for writes. An administrator can unlock it; every write stays confirmed and audit-logged."
+   }
+  }
+ },
+ "viewer_refused": {
+  "source": "derived",
+  "request": {
+   "method": "POST",
+   "path": "/api/alarms/events/2/ack"
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "viewer_read_only",
+    "message": "Viewer access is read-only."
+   }
+  }
+ },
+ "explain_no_program": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "GET",
+   "path": "/api/diagnose/explain?tag=Conveyor_Running&depth=1"
+  },
+  "status": 200,
+  "body": {
+   "available": false,
+   "tag": "Conveyor_Running",
+   "message": "No PLC program on this device. Upload the controller's L5X export under Diagnose → Ladder and the device can explain why a signal is off."
+  }
+ },
+ "explain_tree": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "GET",
+   "path": "/api/diagnose/explain?tag=Conveyor_Running&depth=1"
+  },
+  "status": 200,
+  "body": {
+   "available": true,
+   "tag": "Conveyor_Running",
+   "at": null,
+   "values_source": "live",
+   "assumed_current": [],
+   "program": {
+    "source_file": "emulator_demo.L5X",
+    "applied_at": "2026-10-04T16:47:44Z",
+    "hash": "3b594f7189d9e930",
+    "stats": {
+     "programs": 1,
+     "routines": 3,
+     "rungs": 11,
+     "elements": 35,
+     "tags_written": 21,
+     "tags_read": 17,
+     "unknown_ops": [],
+     "unsupported_routines": [
+      "Calcs (ST)"
+     ],
+     "parse_errors": 0
+    }
+   },
+   "tree": {
+    "tag": "Conveyor_Running",
+    "value": false,
+    "kind": "internal",
+    "depth": 0,
+    "desc": "Main conveyor run command",
+    "type": "BOOL",
+    "mode": "off",
+    "writers": [
+     {
+      "rung": {
+       "program": "MainProgram",
+       "routine": "MainRoutine",
+       "r": 0,
+       "i": 0,
+       "n": 0,
+       "ref": "MainProgram/MainRoutine:0",
+       "text": "XIC(Machine_Start_PB)[XIC(Conveyor_Running),XIC(Local_Seal)]XIO(Machine_Stop_PB)OTE(Conveyor_Running);",
+       "comment": "Start / seal-in circuit. The stop pushbutton is NC in the panel, so XIO here."
+      },
+      "op": "OTE",
+      "kind": "coil",
+      "action": "assign",
+      "text": "OTE(Conveyor_Running)",
+      "idx": 4,
+      "power": false,
+      "active": true,
+      "relevant": true,
+      "cond": {
+       "k": "and",
+       "value": false,
+       "items": [
+        {
+         "k": "leaf",
+         "kind": "contact",
+         "op": "XIC",
+         "text": "XIC(Machine_Start_PB)",
+         "idx": 0,
+         "value": false,
+         "negated": false,
+         "operands": [
+          {
+           "text": "Machine_Start_PB",
+           "kind": "tag",
+           "tag": "Machine_Start_PB",
+           "value": false
+          }
+         ],
+         "explain": [
+          {
+           "tag": "Machine_Start_PB",
+           "value": false,
+           "kind": "external",
+           "depth": 1,
+           "desc": "Start pushbutton on the main pedestal",
+           "type": "BOOL",
+           "aliases": [
+            "Start_Alias"
+           ],
+           "stop": "external",
+           "button": "button"
+          }
+         ]
+        },
+        {
+         "k": "or",
+         "value": false,
+         "legs": [
+          {
+           "k": "leaf",
+           "kind": "contact",
+           "op": "XIC",
+           "text": "XIC(Conveyor_Running)",
+           "idx": 1,
+           "value": false,
+           "negated": false,
+           "operands": [
+            {
+             "text": "Conveyor_Running",
+             "kind": "tag",
+             "tag": "Conveyor_Running",
+             "value": false
+            }
+           ],
+           "explain": [
+            {
+             "tag": "Conveyor_Running",
+             "value": false,
+             "kind": "internal",
+             "depth": 1,
+             "desc": "Main conveyor run command",
+             "type": "BOOL",
+             "ref": true,
+             "loop": true
+            }
+           ]
+          },
+          {
+           "k": "leaf",
+           "kind": "contact",
+           "op": "XIC",
+           "text": "XIC(Local_Seal)",
+           "idx": 2,
+           "value": false,
+           "negated": false,
+           "operands": [
+            {
+             "text": "Local_Seal",
+             "kind": "tag",
+             "tag": "Program:MainProgram.Local_Seal",
+             "value": null
+            }
+           ],
+           "explain": [
+            {
+             "tag": "Program:MainProgram.Local_Seal",
+             "value": null,
+             "kind": "internal",
+             "depth": 1,
+             "desc": "Seal-in bit local to MainProgram",
+             "type": "BOOL",
+             "stop": "depth",
+             "writer_count": 1
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "k": "leaf",
+         "kind": "contact",
+         "op": "XIO",
+         "text": "XIO(Machine_Stop_PB)",
+         "idx": 3,
+         "value": true,
+         "negated": true,
+         "operands": [
+          {
+           "text": "Machine_Stop_PB",
+           "kind": "tag",
+           "tag": "Machine_Stop_PB",
+           "value": false
+          }
+         ]
+        }
+       ]
+      },
+      "blocking": [
+       {
+        "k": "leaf",
+        "kind": "contact",
+        "op": "XIC",
+        "text": "XIC(Machine_Start_PB)",
+        "idx": 0,
+        "value": false,
+        "negated": false,
+        "operands": [
+         {
+          "text": "Machine_Start_PB",
+          "kind": "tag",
+          "tag": "Machine_Start_PB",
+          "value": false
+         }
+        ],
+        "explain": [
+         {
+          "tag": "Machine_Start_PB",
+          "value": false,
+          "kind": "external",
+          "depth": 1,
+          "desc": "Start pushbutton on the main pedestal",
+          "type": "BOOL",
+          "aliases": [
+           "Start_Alias"
+          ],
+          "stop": "external",
+          "button": "button"
+         }
+        ]
+       },
+       {
+        "k": "leaf",
+        "kind": "contact",
+        "op": "XIC",
+        "text": "XIC(Conveyor_Running)",
+        "idx": 1,
+        "value": false,
+        "negated": false,
+        "operands": [
+         {
+          "text": "Conveyor_Running",
+          "kind": "tag",
+          "tag": "Conveyor_Running",
+          "value": false
+         }
+        ],
+        "explain": [
+         {
+          "tag": "Conveyor_Running",
+          "value": false,
+          "kind": "internal",
+          "depth": 1,
+          "desc": "Main conveyor run command",
+          "type": "BOOL",
+          "ref": true,
+          "loop": true
+         }
+        ]
+       },
+       {
+        "k": "leaf",
+        "kind": "contact",
+        "op": "XIC",
+        "text": "XIC(Local_Seal)",
+        "idx": 2,
+        "value": false,
+        "negated": false,
+        "operands": [
+         {
+          "text": "Local_Seal",
+          "kind": "tag",
+          "tag": "Program:MainProgram.Local_Seal",
+          "value": null
+         }
+        ],
+        "explain": [
+         {
+          "tag": "Program:MainProgram.Local_Seal",
+          "value": null,
+          "kind": "internal",
+          "depth": 1,
+          "desc": "Seal-in bit local to MainProgram",
+          "type": "BOOL",
+          "stop": "depth",
+          "writer_count": 1
+         }
+        ]
+       }
+      ],
+      "unknown": [],
+      "satisfied": []
+     }
+    ],
+    "nodes": 3,
+    "unreached_routines": []
+   },
+   "frontier": [
+    {
+     "tag": "Program:MainProgram.Local_Seal",
+     "kind": "internal",
+     "value": null,
+     "stop": "depth",
+     "button": null,
+     "unmapped": false,
+     "op": "XIC",
+     "text": "XIC(Local_Seal)",
+     "rung": "MainProgram/MainRoutine:0",
+     "via": []
+    },
+    {
+     "tag": "Machine_Start_PB",
+     "kind": "external",
+     "value": false,
+     "stop": "external",
+     "button": "button",
+     "unmapped": false,
+     "op": "XIC",
+     "text": "XIC(Machine_Start_PB)",
+     "rung": "MainProgram/MainRoutine:0",
+     "via": []
+    }
+   ],
+   "labels": {
+    "Machine_Stop_PB": "Stop pushbutton (NC in the panel, NO in logic)",
+    "Machine_Start_PB": "Start pushbutton on the main pedestal",
+    "Conveyor_Running": "Main conveyor run command",
+    "Program:MainProgram.Local_Seal": "Seal-in bit local to MainProgram"
+   },
+   "aliases": {
+    "Machine_Start_PB": {
+     "names": [
+      "Start_Alias"
+     ],
+     "desc": "Alias kept from the old panel program"
+    }
+   }
+  },
+  "_note": "emulator_demo.L5X; Conveyor_Running is off because the Start button is not pressed (frontier). depth=1 keeps the example short: the default is 6 and deeper trees repeat the same node shapes. applied_at and program.hash change every time a program is stored"
+ },
+ "explain_external_input": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "GET",
+   "path": "/api/diagnose/explain?tag=Machine_Start_PB"
+  },
+  "status": 200,
+  "body": {
+   "available": true,
+   "tag": "Machine_Start_PB",
+   "at": null,
+   "values_source": "live",
+   "assumed_current": [],
+   "program": {
+    "source_file": "emulator_demo.L5X",
+    "applied_at": "2026-10-04T16:47:44Z",
+    "hash": "3b594f7189d9e930",
+    "stats": {
+     "programs": 1,
+     "routines": 3,
+     "rungs": 11,
+     "elements": 35,
+     "tags_written": 21,
+     "tags_read": 17,
+     "unknown_ops": [],
+     "unsupported_routines": [
+      "Calcs (ST)"
+     ],
+     "parse_errors": 0
+    }
+   },
+   "tree": {
+    "tag": "Machine_Start_PB",
+    "value": false,
+    "kind": "external",
+    "depth": 0,
+    "desc": "Start pushbutton on the main pedestal",
+    "type": "BOOL",
+    "aliases": [
+     "Start_Alias"
+    ],
+    "stop": "external",
+    "button": "button",
+    "nodes": 1,
+    "unreached_routines": []
+   },
+   "frontier": [],
+   "labels": {
+    "Machine_Start_PB": "Start pushbutton on the main pedestal"
+   },
+   "aliases": {
+    "Machine_Start_PB": {
+     "names": [
+      "Start_Alias"
+     ],
+     "desc": "Alias kept from the old panel program"
+    }
+   }
+  },
+  "_note": "a physical input the program only reads: a single node (stop = external) with the program's alias names; frontier is empty"
+ },
+ "explain_unknown_tag": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "GET",
+   "path": "/api/diagnose/explain?tag=Nope_Tag"
+  },
+  "status": 200,
+  "body": {
+   "available": true,
+   "tag": "Nope_Tag",
+   "at": null,
+   "values_source": "live",
+   "assumed_current": [],
+   "program": {
+    "source_file": "emulator_demo.L5X",
+    "applied_at": "2026-10-04T16:47:44Z",
+    "hash": "3b594f7189d9e930",
+    "stats": {
+     "programs": 1,
+     "routines": 3,
+     "rungs": 11,
+     "elements": 35,
+     "tags_written": 21,
+     "tags_read": 17,
+     "unknown_ops": [],
+     "unsupported_routines": [
+      "Calcs (ST)"
+     ],
+     "parse_errors": 0
+    }
+   },
+   "tree": {
+    "tag": "Nope_Tag",
+    "value": null,
+    "kind": "unknown",
+    "depth": 0,
+    "stop": "no_writer",
+    "nodes": 1,
+    "unreached_routines": []
+   },
+   "frontier": [],
+   "labels": {},
+   "aliases": {}
+  },
+  "_note": "a name the program does not mention: available is true, the tree is one node with stop = no_writer"
+ },
+ "alarm_ack_refused_vpn": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "POST",
+   "path": "/api/alarms/events/2/ack"
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "vpn_read_only",
+    "message": "Writes are refused over a remote connection (Tailscale or a proxy). Use the device screen or a computer on the plant network."
+   }
+  },
+  "_note": "every role is refused, the viewer included; over the plant network the viewer gets viewer_refused instead"
+ },
+ "tailscale_routes_refused_vpn": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "POST",
+   "path": "/api/tailscale/routes",
+   "body": {
+    "routes": [
+     "192.168.1.0/24",
+     "172.16.0.0/16"
+    ]
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "vpn_read_only",
+    "message": "Remote access can only be opened or widened at the device or from the plant network. Closing or narrowing it works from anywhere."
+   }
+  },
+  "_note": "administrator over vpn; 192.168.1.0/24 is advertised, 172.16.0.0/16 would be added"
+ },
+ "tailscale_settings_refused_vpn": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "POST",
+   "path": "/api/tailscale/settings",
+   "body": {
+    "advertise_exit_node": true
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "vpn_read_only",
+    "message": "Remote access can only be opened or widened at the device or from the plant network. Closing or narrowing it works from anywhere."
+   }
+  },
+  "_note": "administrator over vpn; {\"ssh\": true} is refused with the same body"
+ },
+ "viewer_query_token_refused": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "GET",
+   "path": "/api/auth/check?token=VIEWER_TOKEN"
+  },
+  "status": 401,
+  "body": {
+   "detail": "Unauthorized"
+  },
+  "_note": "a viewer token is accepted only in the Authorization header; VIEWER_TOKEN stands for the token returned by login_viewer"
+ },
+ "viewer_batch_too_large": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "POST",
+   "path": "/api/data/batch",
+   "body": {
+    "items": [
+     {
+      "tag": "Line_Speed",
+      "type": "history",
+      "range": "1h",
+      "max_points": 200
+     }
+    ]
+   }
+  },
+  "status": 422,
+  "body": {
+   "detail": {
+    "code": "batch_too_large",
+    "message": "A viewer may request at most 50 items per call."
+   }
+  },
+  "_note": "the real request repeats the one item shown 51 times; a viewer may send 50"
+ },
+ "viewer_get_not_allowed": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "GET",
+   "path": "/api/status"
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "viewer_not_allowed",
+    "message": "Viewer access does not include this."
+   }
+  }
+ },
+ "password_forbidden_character": {
+  "source": "captured (tests/test_lkgo_examples.py)",
+  "request": {
+   "method": "POST",
+   "path": "/api/auth/password",
+   "body": {
+    "role": "operator",
+    "current_password": "engineer-password",
+    "new_password": "Goodpass\n1"
+   }
+  },
+  "status": 400,
+  "body": {
+   "detail": "The password may not contain control characters, quotes or backslashes, or start or end with a space. It also may not start with #, or contain a space followed by #, or ${."
+  },
+  "_note": "new_password holds a line break; control characters, quotes, backslashes and a leading or trailing space are refused with the same body"
+ }
+}

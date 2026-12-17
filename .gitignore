@@ -1,0 +1,18 @@
+# Dart / Flutter
+.dart_tool/
+build/
+.packages
+pubspec.lock
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# macOS
+.DS_Store
+
+# Flutter app (stage 2) — flutter create adds its own entries; keep common ones here
+*.g.dart
+.flutter-plugins
+.flutter-plugins-dependencies

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app talks to LineKeeper gateways and PLC web pages over plain
+     HTTP on the plant LAN, addressed by raw RFC1918 IPs or .local
+     names. Android's network security config can only scope cleartext
+     by domain, not by subnet, so per-network scoping is not expressible
+     here — hence a global allowance. There are no cloud endpoints in
+     the app at all, cleartext or otherwise. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,5235 @@
+{
+ "_about": "Canonical examples for remote control behind a key (docs/REMOTE_CONTROL_CONTRACT.md). source=captured: each entry is produced by tests/test_remote_examples.py from the real app (app.py in this repository) on a throwaway database with the emulator's test tags RC_Key/RC_Jog/RC_Pulse/RC_Setpoint/RC_HB (contract 10.8), a fake panel I/O directory and a clock that starts at 2026-10-04T14:30:00Z; the test fails when the app stops matching them (python3 tests/test_remote_examples.py --write re-captures). request.peer: lan = a plant-network peer, screen = loopback with a valid X-LK-Screen header, loopback = loopback without it, vpn = Tailscale address or a proxy header. Times are ISO-8601 UTC with Z; ids, counters, durations, times and the number of repeated frames of a socket vary from run to run. ws entries: status 101, body null, the frames in 'sequence' (at_ms from the socket open, from=app|device); a frame {\"type\": \"close\", \"code\": n} is not JSON on the wire: it stands for the device closing the socket with that code.",
+ "remote_state_not_configured": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": false,
+   "state": "not_configured",
+   "reason": null,
+   "key_source": null,
+   "key": "unknown",
+   "key_detail": "No key switch is assigned.",
+   "opened_at": null,
+   "expires_at": null,
+   "remaining_s": null,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [],
+   "beacon_output": null,
+   "warning_output": null,
+   "release_pending": [],
+   "screen_paired": false,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 0
+  }
+ },
+ "remote_state_local": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "local",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "local",
+   "key_detail": null,
+   "opened_at": null,
+   "expires_at": null,
+   "remaining_s": null,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 10
+  }
+ },
+ "remote_state_key_unknown": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "local",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "unknown",
+   "key_detail": "Panel input IN2 cannot be read.",
+   "opened_at": null,
+   "expires_at": null,
+   "remaining_s": null,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 9
+  }
+ },
+ "remote_state_turn_needed_restart": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "turn_needed",
+   "reason": "restart",
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": null,
+   "expires_at": null,
+   "remaining_s": null,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 2
+  }
+ },
+ "remote_state_turn_needed_timeout": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "turn_needed",
+   "reason": "timeout",
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": null,
+   "expires_at": null,
+   "remaining_s": null,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:45:01Z",
+   "seq": 15
+  }
+ },
+ "remote_state_remote": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "remote",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": "2026-10-04T14:30:00Z",
+   "expires_at": "2026-10-04T14:45:00Z",
+   "remaining_s": 900,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": true,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 13
+  }
+ },
+ "remote_state_controlled_you": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "controlled",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": "2026-10-04T14:30:00Z",
+   "expires_at": "2026-10-04T14:45:00Z",
+   "remaining_s": 900,
+   "timer_min": 15,
+   "holder": {
+    "name": "Alex",
+    "role": "operator",
+    "client": "lkgo",
+    "since": "2026-10-04T14:30:00Z"
+   },
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": true,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 14
+  }
+ },
+ "remote_state_controlled_other": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "controlled",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": "2026-10-04T14:30:00Z",
+   "expires_at": "2026-10-04T14:45:00Z",
+   "remaining_s": 900,
+   "timer_min": 15,
+   "holder": {
+    "name": "Maria",
+    "role": "engineer",
+    "client": "web",
+    "since": "2026-10-04T14:30:00Z"
+   },
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 14
+  }
+ },
+ "remote_state_warning": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "controlled",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": "2026-10-04T14:30:00Z",
+   "expires_at": "2026-10-04T14:45:00Z",
+   "remaining_s": 900,
+   "timer_min": 15,
+   "holder": {
+    "name": "Alex",
+    "role": "operator",
+    "client": "lkgo",
+    "since": "2026-10-04T14:30:00Z"
+   },
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": true,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "ends_at": "2026-10-04T14:30:03Z"
+    }
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 15
+  }
+ },
+ "remote_state_holding": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "controlled",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": "2026-10-04T14:30:00Z",
+   "expires_at": "2026-10-04T14:45:00Z",
+   "remaining_s": 900,
+   "timer_min": 15,
+   "holder": {
+    "name": "Alex",
+    "role": "operator",
+    "client": "lkgo",
+    "since": "2026-10-04T14:30:00Z"
+   },
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": true,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "since": "2026-10-04T14:30:00Z"
+    }
+   ],
+   "warning": {
+    "seconds": 3,
+    "due": false,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 15
+  }
+ },
+ "remote_state_release_pending": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "turn_needed",
+   "reason": "release_failed",
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": null,
+   "expires_at": null,
+   "remaining_s": null,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "lan",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [
+    {
+     "id": "5b0c7e64-2f1a-4d7e-9c55-0f3f3c1a9e21",
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "since": "2026-10-04T14:30:00Z",
+     "error": "No PLC connection"
+    }
+   ],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 18
+  }
+ },
+ "remote_state_viewer_vpn": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "vpn"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "controlled",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "remote",
+   "key_detail": null,
+   "opened_at": "2026-10-04T14:30:00Z",
+   "expires_at": "2026-10-04T14:45:00Z",
+   "remaining_s": 900,
+   "timer_min": 15,
+   "holder": {
+    "name": "Maria",
+    "role": "engineer",
+    "client": "web",
+    "since": "2026-10-04T14:30:00Z"
+   },
+   "you": {
+    "origin": "vpn",
+    "role": "viewer",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": true,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 14
+  }
+ },
+ "remote_state_screen_unpaired": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/state",
+   "peer": "screen"
+  },
+  "status": 200,
+  "body": {
+   "configured": true,
+   "state": "local",
+   "reason": null,
+   "key_source": {
+    "kind": "input",
+    "input": 2,
+    "name": "IN2"
+   },
+   "key": "local",
+   "key_detail": null,
+   "opened_at": null,
+   "expires_at": null,
+   "remaining_s": null,
+   "timer_min": 15,
+   "holder": null,
+   "you": {
+    "origin": "screen",
+    "role": "operator",
+    "is_holder": false,
+    "may_take": false,
+    "screen_proven": false
+   },
+   "holds": [],
+   "warning": {
+    "seconds": 3,
+    "due": true,
+    "active": null
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms"
+    }
+   ],
+   "beacon_output": 3,
+   "warning_output": 4,
+   "release_pending": [],
+   "screen_paired": false,
+   "limits": {
+    "lease_ms": 750,
+    "heartbeat_ms": 200,
+    "hold_max_s": 60,
+    "timer_max_min": 60,
+    "pulse_ms_min": 100,
+    "pulse_ms_max": 2000,
+    "warning_rearm_s": 60
+   },
+   "server_time": "2026-10-04T14:30:00Z",
+   "seq": 8
+  }
+ },
+ "remote_take_ok": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 200,
+  "body": {
+   "ok": true,
+   "state": {
+    "configured": true,
+    "state": "controlled",
+    "reason": null,
+    "key_source": {
+     "kind": "input",
+     "input": 2,
+     "name": "IN2"
+    },
+    "key": "remote",
+    "key_detail": null,
+    "opened_at": "2026-10-04T14:30:00Z",
+    "expires_at": "2026-10-04T14:45:00Z",
+    "remaining_s": 900,
+    "timer_min": 15,
+    "holder": {
+     "name": "Alex",
+     "role": "operator",
+     "client": "lkgo",
+     "since": "2026-10-04T14:30:00Z"
+    },
+    "you": {
+     "origin": "lan",
+     "role": "operator",
+     "is_holder": true,
+     "may_take": false,
+     "screen_proven": false
+    },
+    "holds": [],
+    "warning": {
+     "seconds": 3,
+     "due": true,
+     "active": null
+    },
+    "functions": [
+     {
+      "tag": "RC_Jog",
+      "label": "Jog conveyor forward",
+      "mode": "hold",
+      "motion": true
+     },
+     {
+      "tag": "RC_Pulse",
+      "label": "Index one station",
+      "mode": "pulse",
+      "motion": true,
+      "pulse_ms": 500
+     },
+     {
+      "tag": "RC_Setpoint",
+      "label": "Fill time",
+      "mode": "setpoint",
+      "motion": false,
+      "kind": "number",
+      "min": 0,
+      "max": 5000,
+      "unit": "ms"
+     }
+    ],
+    "beacon_output": 3,
+    "warning_output": 4,
+    "release_pending": [],
+    "screen_paired": true,
+    "limits": {
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "hold_max_s": 60,
+     "timer_max_min": 60,
+     "pulse_ms_min": 100,
+     "pulse_ms_max": 2000,
+     "warning_rearm_s": 60
+    },
+    "server_time": "2026-10-04T14:30:00Z",
+    "seq": 14
+   }
+  }
+ },
+ "remote_take_not_configured": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "remote_not_configured",
+    "message": "Remote control is not set up on this device. An administrator assigns a key switch input in Settings → Hardware → Remote control.",
+    "state": {
+     "configured": false,
+     "state": "not_configured",
+     "reason": null,
+     "key_source": null,
+     "key": "unknown",
+     "key_detail": "No key switch is assigned.",
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [],
+     "beacon_output": null,
+     "warning_output": null,
+     "release_pending": [],
+     "screen_paired": false,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 0
+    }
+   }
+  }
+ },
+ "remote_take_key_local": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "key_local",
+    "message": "Turn the key switch to REMOTE on the device to control from here.",
+    "state": {
+     "configured": true,
+     "state": "local",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "local",
+     "key_detail": null,
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 10
+    }
+   }
+  }
+ },
+ "remote_take_key_unknown": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "key_local",
+    "message": "The device cannot read its key switch, so remote control is off.",
+    "state": {
+     "configured": true,
+     "state": "local",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "unknown",
+     "key_detail": "Panel input IN2 cannot be read.",
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 9
+    }
+   }
+  }
+ },
+ "remote_take_expired": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "expired",
+    "message": "Remote control timed out. Turn the key to LOCAL and back to REMOTE.",
+    "state": {
+     "configured": true,
+     "state": "turn_needed",
+     "reason": "timeout",
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:45:01Z",
+     "seq": 15
+    }
+   }
+  }
+ },
+ "remote_take_expired_restart": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "expired",
+    "message": "The device restarted. Turn the key to LOCAL and back to REMOTE.",
+    "state": {
+     "configured": true,
+     "state": "turn_needed",
+     "reason": "restart",
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 2
+    }
+   }
+  }
+ },
+ "remote_take_not_holder": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_holder",
+    "message": "Maria is controlling this machine.",
+    "state": {
+     "configured": true,
+     "state": "controlled",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": {
+      "name": "Maria",
+      "role": "engineer",
+      "client": "web",
+      "since": "2026-10-04T14:30:00Z"
+     },
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 14
+    }
+   }
+  }
+ },
+ "remote_take_from_screen": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "screen",
+   "body": {
+    "name": "Panel",
+    "client": "web"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_allowed",
+    "message": "The device screen writes directly; remote control is taken from a phone or a computer on the plant network.",
+    "state": {
+     "configured": true,
+     "state": "local",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "local",
+     "key_detail": null,
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "screen",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": true
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 10
+    }
+   }
+  }
+ },
+ "remote_take_vpn": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "vpn",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "vpn_read_only",
+    "message": "Writes are refused over a remote connection (Tailscale or a proxy). Use the device screen or a computer on the plant network."
+   }
+  },
+  "note": "from the middleware: the release-1 envelope, no state"
+ },
+ "remote_take_viewer": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/take",
+   "peer": "lan",
+   "body": {
+    "name": "Alex",
+    "client": "lkgo"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "viewer_read_only",
+    "message": "Viewer access is read-only."
+   }
+  }
+ },
+ "remote_release_ok": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/release",
+   "peer": "lan",
+   "body": {}
+  },
+  "status": 200,
+  "body": {
+   "released": true,
+   "state": {
+    "configured": true,
+    "state": "remote",
+    "reason": null,
+    "key_source": {
+     "kind": "input",
+     "input": 2,
+     "name": "IN2"
+    },
+    "key": "remote",
+    "key_detail": null,
+    "opened_at": "2026-10-04T14:30:00Z",
+    "expires_at": "2026-10-04T14:45:00Z",
+    "remaining_s": 900,
+    "timer_min": 15,
+    "holder": null,
+    "you": {
+     "origin": "lan",
+     "role": "operator",
+     "is_holder": false,
+     "may_take": true,
+     "screen_proven": false
+    },
+    "holds": [],
+    "warning": {
+     "seconds": 3,
+     "due": true,
+     "active": null
+    },
+    "functions": [
+     {
+      "tag": "RC_Jog",
+      "label": "Jog conveyor forward",
+      "mode": "hold",
+      "motion": true
+     },
+     {
+      "tag": "RC_Pulse",
+      "label": "Index one station",
+      "mode": "pulse",
+      "motion": true,
+      "pulse_ms": 500
+     },
+     {
+      "tag": "RC_Setpoint",
+      "label": "Fill time",
+      "mode": "setpoint",
+      "motion": false,
+      "kind": "number",
+      "min": 0,
+      "max": 5000,
+      "unit": "ms"
+     }
+    ],
+    "beacon_output": 3,
+    "warning_output": 4,
+    "release_pending": [],
+    "screen_paired": true,
+    "limits": {
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "hold_max_s": 60,
+     "timer_max_min": 60,
+     "pulse_ms_min": 100,
+     "pulse_ms_max": 2000,
+     "warning_rearm_s": 60
+    },
+    "server_time": "2026-10-04T14:30:00Z",
+    "seq": 15
+   }
+  }
+ },
+ "remote_release_not_holder": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/release",
+   "peer": "lan",
+   "body": {}
+  },
+  "status": 200,
+  "body": {
+   "released": false,
+   "state": {
+    "configured": true,
+    "state": "controlled",
+    "reason": null,
+    "key_source": {
+     "kind": "input",
+     "input": 2,
+     "name": "IN2"
+    },
+    "key": "remote",
+    "key_detail": null,
+    "opened_at": "2026-10-04T14:30:00Z",
+    "expires_at": "2026-10-04T14:45:00Z",
+    "remaining_s": 900,
+    "timer_min": 15,
+    "holder": {
+     "name": "Maria",
+     "role": "engineer",
+     "client": "web",
+     "since": "2026-10-04T14:30:00Z"
+    },
+    "you": {
+     "origin": "lan",
+     "role": "operator",
+     "is_holder": false,
+     "may_take": false,
+     "screen_proven": false
+    },
+    "holds": [],
+    "warning": {
+     "seconds": 3,
+     "due": true,
+     "active": null
+    },
+    "functions": [
+     {
+      "tag": "RC_Jog",
+      "label": "Jog conveyor forward",
+      "mode": "hold",
+      "motion": true
+     },
+     {
+      "tag": "RC_Pulse",
+      "label": "Index one station",
+      "mode": "pulse",
+      "motion": true,
+      "pulse_ms": 500
+     },
+     {
+      "tag": "RC_Setpoint",
+      "label": "Fill time",
+      "mode": "setpoint",
+      "motion": false,
+      "kind": "number",
+      "min": 0,
+      "max": 5000,
+      "unit": "ms"
+     }
+    ],
+    "beacon_output": 3,
+    "warning_output": 4,
+    "release_pending": [],
+    "screen_paired": true,
+    "limits": {
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "hold_max_s": 60,
+     "timer_max_min": 60,
+     "pulse_ms_min": 100,
+     "pulse_ms_max": 2000,
+     "warning_rearm_s": 60
+    },
+    "server_time": "2026-10-04T14:30:00Z",
+    "seq": 14
+   }
+  }
+ },
+ "remote_pulse_ok": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Pulse"
+   }
+  },
+  "status": 200,
+  "body": {
+   "status": "success",
+   "tag": "RC_Pulse",
+   "pulse_ms": 500,
+   "warned_ms": 0
+  },
+  "note": "returns after 1 -> 500 ms -> 0 is done"
+ },
+ "remote_pulse_warned": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Pulse"
+   }
+  },
+  "status": 200,
+  "body": {
+   "status": "success",
+   "tag": "RC_Pulse",
+   "pulse_ms": 500,
+   "warned_ms": 3002
+  },
+  "note": "first motion command of the window: 3 s warning, then the pulse; the call takes about 3.5 s"
+ },
+ "remote_pulse_no_holder": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Pulse"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_holder",
+    "message": "Take control first.",
+    "state": {
+     "configured": true,
+     "state": "remote",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": true,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 13
+    }
+   }
+  }
+ },
+ "remote_pulse_not_allowed": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "Machine_Start_PB"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_allowed",
+    "message": "Machine_Start_PB is not on the remote control list of this device.",
+    "state": {
+     "configured": true,
+     "state": "controlled",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": {
+      "name": "Alex",
+      "role": "operator",
+      "client": "lkgo",
+      "since": "2026-10-04T14:30:00Z"
+     },
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": true,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 14
+    }
+   }
+  }
+ },
+ "remote_pulse_wrong_mode": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Jog"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_allowed",
+    "message": "Jog conveyor forward is a hold function.",
+    "state": {
+     "configured": true,
+     "state": "controlled",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": {
+      "name": "Alex",
+      "role": "operator",
+      "client": "lkgo",
+      "since": "2026-10-04T14:30:00Z"
+     },
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": true,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 14
+    }
+   }
+  }
+ },
+ "remote_pulse_busy": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Pulse"
+   }
+  },
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "busy",
+    "message": "Another command is still running.",
+    "state": {
+     "configured": true,
+     "state": "controlled",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": {
+      "name": "Alex",
+      "role": "operator",
+      "client": "lkgo",
+      "since": "2026-10-04T14:30:00Z"
+     },
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": true,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "since": "2026-10-04T14:30:00Z"
+      }
+     ],
+     "warning": {
+      "seconds": 3,
+      "due": false,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 15
+    }
+   }
+  }
+ },
+ "remote_pulse_release_pending": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Pulse"
+   }
+  },
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "release_pending",
+    "message": "The device could not confirm that Jog conveyor forward (RC_Jog) was switched off. Remote control is blocked until it is. Check the machine.",
+    "state": {
+     "configured": true,
+     "state": "turn_needed",
+     "reason": "release_failed",
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [
+      {
+       "id": "5b0c7e64-2f1a-4d7e-9c55-0f3f3c1a9e21",
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "since": "2026-10-04T14:30:00Z",
+       "error": "No PLC connection"
+      }
+     ],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 18
+    }
+   }
+  }
+ },
+ "remote_pulse_write_failed": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Pulse"
+   }
+  },
+  "status": 502,
+  "body": {
+   "detail": {
+    "code": "write_failed",
+    "message": "The PLC refused the write: Path destination unknown.",
+    "state": {
+     "configured": true,
+     "state": "controlled",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": {
+      "name": "Alex",
+      "role": "operator",
+      "client": "lkgo",
+      "since": "2026-10-04T14:30:00Z"
+     },
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": true,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": false,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 15
+    }
+   }
+  },
+  "note": "the 1 failed (a recording driver answers the write with this status; the emulator never refuses one); the 0 was still written in finally (confirmed)"
+ },
+ "remote_pulse_plc_offline": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Pulse"
+   }
+  },
+  "status": 503,
+  "body": {
+   "detail": {
+    "code": "plc_offline",
+    "message": "The device is not connected to a PLC.",
+    "state": {
+     "configured": true,
+     "state": "controlled",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": {
+      "name": "Alex",
+      "role": "operator",
+      "client": "lkgo",
+      "since": "2026-10-04T14:30:00Z"
+     },
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": true,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 14
+    }
+   }
+  }
+ },
+ "remote_pulse_safety": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/pulse",
+   "peer": "lan",
+   "body": {
+    "tag": "Program:Safety.Reset"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "safety_blocked",
+    "message": "Writes to safety tags are blocked in code and cannot be enabled."
+   }
+  },
+  "note": "release-1 envelope, checked before every remote rule"
+ },
+ "remote_set_ok": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/set",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Setpoint",
+    "value": "1200"
+   }
+  },
+  "status": 200,
+  "body": {
+   "status": "success",
+   "tag": "RC_Setpoint",
+   "value": "1200",
+   "warned_ms": 0
+  }
+ },
+ "remote_set_out_of_range": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/set",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Setpoint",
+    "value": "9000"
+   }
+  },
+  "status": 422,
+  "body": {
+   "detail": {
+    "code": "out_of_range",
+    "message": "Enter a value from 0 to 5000.",
+    "min": 0,
+    "max": 5000,
+    "state": {
+     "configured": true,
+     "state": "controlled",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "remote",
+     "key_detail": null,
+     "opened_at": "2026-10-04T14:30:00Z",
+     "expires_at": "2026-10-04T14:45:00Z",
+     "remaining_s": 900,
+     "timer_min": 15,
+     "holder": {
+      "name": "Alex",
+      "role": "operator",
+      "client": "lkgo",
+      "since": "2026-10-04T14:30:00Z"
+     },
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": true,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 14
+    }
+   }
+  }
+ },
+ "write_lan_key_local": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/write",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Setpoint",
+    "value": "1200"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "key_local",
+    "message": "Turn the key switch to REMOTE on the device to control from here.",
+    "state": {
+     "configured": true,
+     "state": "local",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "local",
+     "key_detail": null,
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "lan",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 10
+    }
+   }
+  },
+  "note": "a laptop browser on the plant network while a key is assigned"
+ },
+ "write_lan_setpoint_ok": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/write",
+   "peer": "lan",
+   "body": {
+    "tag": "RC_Setpoint",
+    "value": "1200"
+   }
+  },
+  "status": 200,
+  "body": {
+   "status": "success",
+   "tag": "RC_Setpoint",
+   "value": "1200"
+  },
+  "note": "key assigned, REMOTE, this session holds control, RC_Setpoint is a setpoint function: /api/write is the same as /api/remote/set (release-1 response shape)"
+ },
+ "write_lan_no_key_not_whitelisted": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/write",
+   "peer": "lan",
+   "body": {
+    "tag": "Line_Speed",
+    "value": "1"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_whitelisted",
+    "message": "This tag is not unlocked for writes. An administrator can unlock it; every write stays confirmed and audit-logged."
+   }
+  },
+  "note": "no key assigned: release-1 behaviour, unchanged"
+ },
+ "write_loopback_screen_not_paired": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/write",
+   "peer": "loopback",
+   "body": {
+    "tag": "Machine_Start_PB",
+    "value": "1"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "screen_not_paired",
+    "message": "This screen is not paired with the device. While a remote control key is assigned, an unpaired screen does not write. An administrator pairs it in Settings → Hardware → Remote control.",
+    "state": {
+     "configured": true,
+     "state": "local",
+     "reason": null,
+     "key_source": {
+      "kind": "input",
+      "input": 2,
+      "name": "IN2"
+     },
+     "key": "local",
+     "key_detail": null,
+     "opened_at": null,
+     "expires_at": null,
+     "remaining_s": null,
+     "timer_min": 15,
+     "holder": null,
+     "you": {
+      "origin": "screen",
+      "role": "operator",
+      "is_holder": false,
+      "may_take": false,
+      "screen_proven": false
+     },
+     "holds": [],
+     "warning": {
+      "seconds": 3,
+      "due": true,
+      "active": null
+     },
+     "functions": [
+      {
+       "tag": "RC_Jog",
+       "label": "Jog conveyor forward",
+       "mode": "hold",
+       "motion": true
+      },
+      {
+       "tag": "RC_Pulse",
+       "label": "Index one station",
+       "mode": "pulse",
+       "motion": true,
+       "pulse_ms": 500
+      },
+      {
+       "tag": "RC_Setpoint",
+       "label": "Fill time",
+       "mode": "setpoint",
+       "motion": false,
+       "kind": "number",
+       "min": 0,
+       "max": 5000,
+       "unit": "ms"
+      }
+     ],
+     "beacon_output": 3,
+     "warning_output": 4,
+     "release_pending": [],
+     "screen_paired": true,
+     "limits": {
+      "lease_ms": 750,
+      "heartbeat_ms": 200,
+      "hold_max_s": 60,
+      "timer_max_min": 60,
+      "pulse_ms_min": 100,
+      "pulse_ms_max": 2000,
+      "warning_rearm_s": 60
+     },
+     "server_time": "2026-10-04T14:30:00Z",
+     "seq": 10
+    }
+   }
+  },
+  "note": "loopback without a valid X-LK-Screen header (a port forward, or a kiosk that lost its pairing)"
+ },
+ "remote_cancel_ok": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/cancel",
+   "peer": "loopback",
+   "body": {}
+  },
+  "status": 200,
+  "body": {
+   "cancelled": true
+  },
+  "note": "no token needed; any loopback peer (the screen banner)"
+ },
+ "remote_cancel_not_screen": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/cancel",
+   "peer": "lan",
+   "body": {}
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_allowed",
+    "message": "Remote control is cancelled at the device screen. Use Release control on your phone or computer."
+   }
+  }
+ },
+ "auth_key_remote_block": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/auth/key",
+   "peer": "screen"
+  },
+  "status": 200,
+  "body": {
+   "seq": 44,
+   "active": null,
+   "enrolling": false,
+   "remote": {
+    "configured": true,
+    "state": "controlled",
+    "reason": null,
+    "holder": {
+     "name": "Alex",
+     "client": "lkgo"
+    },
+    "remaining_s": 900,
+    "warning": null,
+    "release_pending": [],
+    "screen_paired": true,
+    "screen_proven": true
+   }
+  },
+  "note": "screen-only, no auth; the kiosk polls it every 2 s"
+ },
+ "remote_config_get": {
+  "source": "captured",
+  "request": {
+   "method": "GET",
+   "path": "/api/remote/config",
+   "peer": "lan"
+  },
+  "status": 200,
+  "body": {
+   "key": {
+    "kind": "input",
+    "input": 2
+   },
+   "timer_min": 15,
+   "warning_s": 3,
+   "beacon_output": 3,
+   "warning_output": 4,
+   "safety_review": {
+    "by": "J. Novak, machine safety",
+    "date": "2026-10-01"
+   },
+   "functions": [
+    {
+     "tag": "RC_Jog",
+     "label": "Jog conveyor forward",
+     "mode": "hold",
+     "motion": true,
+     "pulse_ms": null,
+     "kind": null,
+     "min": null,
+     "max": null,
+     "unit": null,
+     "heartbeat_tag": "RC_HB",
+     "stuck_bit_safe": true,
+     "confirmed_by": "engineer",
+     "confirmed_at": "2026-10-04T18:43:09Z"
+    },
+    {
+     "tag": "RC_Pulse",
+     "label": "Index one station",
+     "mode": "pulse",
+     "motion": true,
+     "pulse_ms": 500,
+     "kind": null,
+     "min": null,
+     "max": null,
+     "unit": null,
+     "heartbeat_tag": null,
+     "stuck_bit_safe": true,
+     "confirmed_by": "engineer",
+     "confirmed_at": "2026-10-04T18:43:09Z"
+    },
+    {
+     "tag": "RC_Setpoint",
+     "label": "Fill time",
+     "mode": "setpoint",
+     "motion": false,
+     "pulse_ms": null,
+     "kind": "number",
+     "min": 0,
+     "max": 5000,
+     "unit": "ms",
+     "heartbeat_tag": null,
+     "stuck_bit_safe": true,
+     "confirmed_by": "engineer",
+     "confirmed_at": "2026-10-04T18:43:09Z"
+    }
+   ],
+   "has_inputs": true,
+   "has_outputs": true,
+   "inputs_active_low": false,
+   "inputs": [
+    {
+     "n": 1,
+     "label": "Door",
+     "invert": true,
+     "access_key": false,
+     "usable": false,
+     "reason": "Inverted inputs cannot be the key."
+    },
+    {
+     "n": 2,
+     "label": "Key",
+     "invert": false,
+     "access_key": false,
+     "usable": true,
+     "reason": null,
+     "value": true
+    },
+    {
+     "n": 3,
+     "label": "",
+     "invert": false,
+     "access_key": true,
+     "usable": false,
+     "reason": "Used by an access key."
+    },
+    {
+     "n": 4,
+     "label": "",
+     "invert": false,
+     "access_key": false,
+     "usable": true,
+     "reason": null,
+     "value": false
+    }
+   ],
+   "outputs": [
+    {
+     "n": 1,
+     "source": "alarm_any",
+     "usable": false,
+     "reason": "Used by: alarm_any"
+    },
+    {
+     "n": 2,
+     "source": "none",
+     "usable": true,
+     "reason": null
+    },
+    {
+     "n": 3,
+     "source": "remote_active",
+     "usable": true,
+     "reason": null
+    },
+    {
+     "n": 4,
+     "source": "remote_warning",
+     "usable": true,
+     "reason": null
+    }
+   ],
+   "screen": {
+    "paired": true,
+    "this_request_proven": false
+   }
+  },
+  "note": "engineer only"
+ },
+ "remote_config_put_key_inverted": {
+  "source": "captured",
+  "request": {
+   "method": "PUT",
+   "path": "/api/remote/config",
+   "peer": "lan",
+   "body": {
+    "key": {
+     "kind": "input",
+     "input": 1
+    }
+   }
+  },
+  "status": 422,
+  "body": {
+   "detail": {
+    "code": "key_inverted",
+    "message": "IN1 is set to Inverted. A key input must read ON only with voltage on the terminal, so a broken wire reads LOCAL. Clear Inverted or choose another input."
+   }
+  }
+ },
+ "remote_config_put_input_in_use": {
+  "source": "captured",
+  "request": {
+   "method": "PUT",
+   "path": "/api/remote/config",
+   "peer": "lan",
+   "body": {
+    "key": {
+     "kind": "input",
+     "input": 3
+    }
+   }
+  },
+  "status": 409,
+  "body": {
+   "detail": {
+    "code": "key_input_in_use",
+    "message": "IN3 is an access key. Choose another input for the remote control key."
+   }
+  }
+ },
+ "remote_config_put_ok": {
+  "source": "captured",
+  "request": {
+   "method": "PUT",
+   "path": "/api/remote/config",
+   "peer": "lan",
+   "body": {
+    "key": {
+     "kind": "input",
+     "input": 2
+    },
+    "timer_min": 15,
+    "warning_s": 3,
+    "beacon_output": 3,
+    "warning_output": 4
+   }
+  },
+  "status": 200,
+  "body": {
+   "ok": true,
+   "state": {
+    "configured": true,
+    "state": "turn_needed",
+    "reason": "config_changed",
+    "key_source": {
+     "kind": "input",
+     "input": 2,
+     "name": "IN2"
+    },
+    "key": "remote",
+    "key_detail": null,
+    "opened_at": null,
+    "expires_at": null,
+    "remaining_s": null,
+    "timer_min": 15,
+    "holder": null,
+    "you": {
+     "origin": "lan",
+     "role": "engineer",
+     "is_holder": false,
+     "may_take": false,
+     "screen_proven": false
+    },
+    "holds": [],
+    "warning": {
+     "seconds": 3,
+     "due": true,
+     "active": null
+    },
+    "functions": [
+     {
+      "tag": "RC_Jog",
+      "label": "Jog conveyor forward",
+      "mode": "hold",
+      "motion": true
+     },
+     {
+      "tag": "RC_Pulse",
+      "label": "Index one station",
+      "mode": "pulse",
+      "motion": true,
+      "pulse_ms": 500
+     },
+     {
+      "tag": "RC_Setpoint",
+      "label": "Fill time",
+      "mode": "setpoint",
+      "motion": false,
+      "kind": "number",
+      "min": 0,
+      "max": 5000,
+      "unit": "ms"
+     }
+    ],
+    "beacon_output": 3,
+    "warning_output": 4,
+    "release_pending": [],
+    "screen_paired": true,
+    "limits": {
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "hold_max_s": 60,
+     "timer_max_min": 60,
+     "pulse_ms_min": 100,
+     "pulse_ms_max": 2000,
+     "warning_rearm_s": 60
+    },
+    "server_time": "2026-10-04T14:30:00Z",
+    "seq": 18
+   }
+  },
+  "note": "every change ends the window: a new LOCAL -> REMOTE turn is needed"
+ },
+ "remote_functions_put_confirmation_required": {
+  "source": "captured",
+  "request": {
+   "method": "PUT",
+   "path": "/api/remote/functions",
+   "peer": "lan",
+   "body": {
+    "functions": [
+     {
+      "tag": "RC_Jog",
+      "label": "Jog conveyor forward",
+      "mode": "hold",
+      "motion": true,
+      "stuck_bit_safe": false
+     }
+    ]
+   }
+  },
+  "status": 422,
+  "body": {
+   "detail": {
+    "code": "confirmation_required",
+    "message": "Confirm that Jog conveyor forward is safe if its bit stays on."
+   }
+  }
+ },
+ "remote_functions_put_safety_review_required": {
+  "source": "captured",
+  "request": {
+   "method": "PUT",
+   "path": "/api/remote/functions",
+   "peer": "lan",
+   "body": {
+    "functions": [
+     {
+      "tag": "RC_Jog",
+      "label": "Jog conveyor forward",
+      "mode": "hold",
+      "motion": true,
+      "stuck_bit_safe": true
+     }
+    ]
+   }
+  },
+  "status": 422,
+  "body": {
+   "detail": {
+    "code": "safety_review_required",
+    "message": "Functions that move the machine need the machine-safety review recorded first (who reviewed this setup and when)."
+   }
+  }
+ },
+ "screen_pair_ok": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/screen/pair",
+   "peer": "loopback",
+   "body": {
+    "password": "<administrator password>"
+   }
+  },
+  "status": 200,
+  "body": {
+   "screen_key": "Zq3V7m0cJ1q8m2Yk4Fh0rW6pT9sB5nD2xL7aE1uC3gI"
+  },
+  "note": "engineer session on the device's own loopback; the key is shown once (the value shown is a placeholder of the right shape: a real one is a new random 43-character secret)"
+ },
+ "screen_pair_not_screen": {
+  "source": "captured",
+  "request": {
+   "method": "POST",
+   "path": "/api/remote/screen/pair",
+   "peer": "lan",
+   "body": {
+    "password": "<administrator password>"
+   }
+  },
+  "status": 403,
+  "body": {
+   "detail": {
+    "code": "not_allowed",
+    "message": "A screen is paired on the device itself."
+   }
+  }
+ },
+ "ws_hold_ok": {
+  "source": "captured",
+  "request": {
+   "ws": "/ws/command",
+   "peer": "lan",
+   "headers": {
+    "Authorization": "Bearer <holder token>"
+   }
+  },
+  "status": 101,
+  "body": null,
+  "note": "no warning: a motion command ran less than 60 s ago",
+  "sequence": [
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 14
+     }
+    }
+   },
+   {
+    "at_ms": 410,
+    "from": "app",
+    "msg": {
+     "type": "hold",
+     "id": "h1",
+     "tag": "RC_Jog"
+    }
+   },
+   {
+    "at_ms": 410,
+    "from": "device",
+    "msg": {
+     "type": "hold_on",
+     "id": "h1",
+     "tag": "RC_Jog",
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "max_s": 60
+    }
+   },
+   {
+    "at_ms": 420,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "since": "2026-10-04T14:30:00Z"
+       }
+      ],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 15
+     }
+    }
+   },
+   {
+    "at_ms": 620,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 820,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 920,
+    "from": "device",
+    "msg": {
+     "type": "hold_alive",
+     "id": "h1",
+     "held_ms": 502
+    }
+   },
+   {
+    "at_ms": 1030,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1230,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1230,
+    "from": "app",
+    "msg": {
+     "type": "release",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1230,
+    "from": "device",
+    "msg": {
+     "type": "hold_off",
+     "id": "h1",
+     "tag": "RC_Jog",
+     "reason": "released",
+     "zero_written": true,
+     "held_ms": 815
+    }
+   },
+   {
+    "at_ms": 1230,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 17
+     }
+    }
+   }
+  ]
+ },
+ "ws_hold_warning": {
+  "source": "captured",
+  "request": {
+   "ws": "/ws/command",
+   "peer": "lan",
+   "headers": {
+    "Authorization": "Bearer <holder token>"
+   }
+  },
+  "status": 101,
+  "body": null,
+  "note": "first motion command of the window: the app keeps sending heartbeats through the 3 s warning; releasing or going silent during it ends with zero_written null (no 1 written)",
+  "sequence": [
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": true,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 14
+     }
+    }
+   },
+   {
+    "at_ms": 310,
+    "from": "app",
+    "msg": {
+     "type": "hold",
+     "id": "h1",
+     "tag": "RC_Jog"
+    }
+   },
+   {
+    "at_ms": 310,
+    "from": "device",
+    "msg": {
+     "type": "hold_warning",
+     "id": "h1",
+     "tag": "RC_Jog",
+     "warning_ms": 3000,
+     "ends_at": "2026-10-04T14:30:03Z"
+    }
+   },
+   {
+    "at_ms": 310,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": true,
+       "active": {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "ends_at": "2026-10-04T14:30:03Z"
+       }
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 15
+     }
+    }
+   },
+   {
+    "at_ms": 510,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 710,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 910,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1110,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1310,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1520,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1720,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 1920,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 2120,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 2320,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 2520,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 2720,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 2930,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 3130,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 3310,
+    "from": "device",
+    "msg": {
+     "type": "hold_on",
+     "id": "h1",
+     "tag": "RC_Jog",
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "max_s": 60
+    }
+   },
+   {
+    "at_ms": 3310,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": true,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 16
+     }
+    }
+   },
+   {
+    "at_ms": 3320,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "since": "2026-10-04T14:30:00Z"
+       }
+      ],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 17
+     }
+    }
+   },
+   {
+    "at_ms": 3330,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 3630,
+    "from": "app",
+    "msg": {
+     "type": "release",
+     "id": "h1"
+    }
+   },
+   {
+    "at_ms": 3640,
+    "from": "device",
+    "msg": {
+     "type": "hold_off",
+     "id": "h1",
+     "tag": "RC_Jog",
+     "reason": "released",
+     "zero_written": true,
+     "held_ms": 321
+    }
+   },
+   {
+    "at_ms": 3640,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 19
+     }
+    }
+   }
+  ]
+ },
+ "ws_hold_lease_expired": {
+  "source": "captured",
+  "request": {
+   "ws": "/ws/command",
+   "peer": "lan",
+   "headers": {
+    "Authorization": "Bearer <holder token>"
+   }
+  },
+  "status": 101,
+  "body": null,
+  "note": "the app went silent after 400 ms (Wi-Fi lost, app frozen): 750 ms after the last heartbeat the device writes 0",
+  "sequence": [
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 14
+     }
+    }
+   },
+   {
+    "at_ms": 210,
+    "from": "app",
+    "msg": {
+     "type": "hold",
+     "id": "h2",
+     "tag": "RC_Jog"
+    }
+   },
+   {
+    "at_ms": 210,
+    "from": "device",
+    "msg": {
+     "type": "hold_on",
+     "id": "h2",
+     "tag": "RC_Jog",
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "max_s": 60
+    }
+   },
+   {
+    "at_ms": 220,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "since": "2026-10-04T14:30:00Z"
+       }
+      ],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 15
+     }
+    }
+   },
+   {
+    "at_ms": 420,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h2"
+    }
+   },
+   {
+    "at_ms": 720,
+    "from": "device",
+    "msg": {
+     "type": "hold_alive",
+     "id": "h2",
+     "held_ms": 502
+    }
+   },
+   {
+    "at_ms": 1170,
+    "from": "device",
+    "msg": {
+     "type": "hold_off",
+     "id": "h2",
+     "tag": "RC_Jog",
+     "reason": "lease_expired",
+     "zero_written": true,
+     "held_ms": 959
+    }
+   },
+   {
+    "at_ms": 1180,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 17
+     }
+    }
+   }
+  ]
+ },
+ "ws_hold_key_local": {
+  "source": "captured",
+  "request": {
+   "ws": "/ws/command",
+   "peer": "lan",
+   "headers": {
+    "Authorization": "Bearer <holder token>"
+   }
+  },
+  "status": 101,
+  "body": null,
+  "note": "the key was turned to LOCAL during a hold: 0 within about 200 ms of the debounced input change, the window ends",
+  "sequence": [
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 14
+     }
+    }
+   },
+   {
+    "at_ms": 110,
+    "from": "app",
+    "msg": {
+     "type": "hold",
+     "id": "h3",
+     "tag": "RC_Jog"
+    }
+   },
+   {
+    "at_ms": 110,
+    "from": "device",
+    "msg": {
+     "type": "hold_on",
+     "id": "h3",
+     "tag": "RC_Jog",
+     "lease_ms": 750,
+     "heartbeat_ms": 200,
+     "max_s": 60
+    }
+   },
+   {
+    "at_ms": 110,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Alex",
+       "role": "operator",
+       "client": "lkgo",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": true,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "since": "2026-10-04T14:30:00Z"
+       }
+      ],
+      "warning": {
+       "seconds": 3,
+       "due": false,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 15
+     }
+    }
+   },
+   {
+    "at_ms": 220,
+    "from": "app",
+    "msg": {
+     "type": "heartbeat",
+     "id": "h3"
+    }
+   },
+   {
+    "at_ms": 330,
+    "from": "device",
+    "msg": {
+     "type": "hold_off",
+     "id": "h3",
+     "tag": "RC_Jog",
+     "reason": "key_local",
+     "zero_written": true,
+     "held_ms": 215
+    }
+   },
+   {
+    "at_ms": 330,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "local",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "local",
+      "key_detail": null,
+      "opened_at": null,
+      "expires_at": null,
+      "remaining_s": null,
+      "timer_min": 15,
+      "holder": null,
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": false,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": true,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 19
+     }
+    }
+   }
+  ]
+ },
+ "ws_hold_refused_not_holder": {
+  "source": "captured",
+  "request": {
+   "ws": "/ws/command",
+   "peer": "lan",
+   "headers": {
+    "Authorization": "Bearer <holder token>"
+   }
+  },
+  "status": 101,
+  "body": null,
+  "sequence": [
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "state",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Maria",
+       "role": "engineer",
+       "client": "web",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": false,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": true,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 14
+     }
+    }
+   },
+   {
+    "at_ms": 160,
+    "from": "app",
+    "msg": {
+     "type": "hold",
+     "id": "h4",
+     "tag": "RC_Jog"
+    }
+   },
+   {
+    "at_ms": 160,
+    "from": "device",
+    "msg": {
+     "type": "error",
+     "id": "h4",
+     "code": "not_holder",
+     "message": "Maria is controlling this machine.",
+     "state": {
+      "configured": true,
+      "state": "controlled",
+      "reason": null,
+      "key_source": {
+       "kind": "input",
+       "input": 2,
+       "name": "IN2"
+      },
+      "key": "remote",
+      "key_detail": null,
+      "opened_at": "2026-10-04T14:30:00Z",
+      "expires_at": "2026-10-04T14:45:00Z",
+      "remaining_s": 900,
+      "timer_min": 15,
+      "holder": {
+       "name": "Maria",
+       "role": "engineer",
+       "client": "web",
+       "since": "2026-10-04T14:30:00Z"
+      },
+      "you": {
+       "origin": "lan",
+       "role": "operator",
+       "is_holder": false,
+       "may_take": false,
+       "screen_proven": false
+      },
+      "holds": [],
+      "warning": {
+       "seconds": 3,
+       "due": true,
+       "active": null
+      },
+      "functions": [
+       {
+        "tag": "RC_Jog",
+        "label": "Jog conveyor forward",
+        "mode": "hold",
+        "motion": true
+       },
+       {
+        "tag": "RC_Pulse",
+        "label": "Index one station",
+        "mode": "pulse",
+        "motion": true,
+        "pulse_ms": 500
+       },
+       {
+        "tag": "RC_Setpoint",
+        "label": "Fill time",
+        "mode": "setpoint",
+        "motion": false,
+        "kind": "number",
+        "min": 0,
+        "max": 5000,
+        "unit": "ms"
+       }
+      ],
+      "beacon_output": 3,
+      "warning_output": 4,
+      "release_pending": [],
+      "screen_paired": true,
+      "limits": {
+       "lease_ms": 750,
+       "heartbeat_ms": 200,
+       "hold_max_s": 60,
+       "timer_max_min": 60,
+       "pulse_ms_min": 100,
+       "pulse_ms_max": 2000,
+       "warning_rearm_s": 60
+      },
+      "server_time": "2026-10-04T14:30:00Z",
+      "seq": 14
+     }
+    }
+   }
+  ]
+ },
+ "ws_hold_vpn": {
+  "source": "captured",
+  "request": {
+   "ws": "/ws/command",
+   "peer": "vpn",
+   "headers": {
+    "Authorization": "Bearer <holder token>"
+   }
+  },
+  "status": 101,
+  "body": null,
+  "note": "the socket is accepted only to say why, then closed with 4003",
+  "sequence": [
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "error",
+     "id": null,
+     "code": "vpn_read_only",
+     "message": "Writes are refused over a remote connection (Tailscale or a proxy). Use the device screen or a computer on the plant network."
+    }
+   },
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "close",
+     "code": 4003
+    }
+   }
+  ]
+ },
+ "ws_hold_viewer": {
+  "source": "captured",
+  "request": {
+   "ws": "/ws/command",
+   "peer": "lan",
+   "headers": {
+    "Authorization": "Bearer <holder token>"
+   }
+  },
+  "status": 101,
+  "body": null,
+  "note": "viewer tokens never command; closed before accept",
+  "sequence": [
+   {
+    "at_ms": 0,
+    "from": "device",
+    "msg": {
+     "type": "close",
+     "code": 4003
+    }
+   }
+  ]
+ }
+}

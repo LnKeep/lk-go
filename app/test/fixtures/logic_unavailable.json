@@ -1,0 +1,1 @@
+{"available":false,"tag":"Gate_Extend_Cmd","message":"No PLC program on this device. Upload the controller's L5X export under Diagnose → Ladder and the device can explain why a signal is off."}

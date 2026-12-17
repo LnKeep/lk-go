@@ -1,0 +1,21 @@
+[
+  "wait 2000",
+  "tap Alarms", "tap Edit messages", "wait 800", "tap Packager Alarms", "wait 1200",
+  "tap Add message", "wait 1000", "type 2", "tap Next", "wait 1000",
+  "type Sealer overtemp", "wait 300", "tap Save", "wait 1000", "tapxy 215 300", "wait 1000",
+
+  "waitfor~ 200 Packager stopped", "wait 12000", "shot 03-alarms",
+
+  "waitfor~ 90 No active alarms", "wait 10000",
+  "tap Dashboard", "wait 800", "shot 01-dashboard",
+  "tap Panel", "wait 600", "shot 02-panel",
+  "tap~ Speed Setpoint:", "tap I understand", "wait 800", "type 75", "wait 500", "shot 09-write-dialog",
+  "tap Cancel", "wait 600",
+  "tap History", "wait 800", "shot 04-history",
+  "tap~ No snapshot yet", "tap Take snapshot", "wait 2500", "shot 05-snapshot",
+  "tap Back", "wait 1200",
+  "tap Machine", "wait 600", "shot 06-machine",
+  "tap~ Palletizer drive", "wait 2500", "shot 07-drive",
+  "tap Back", "wait 1200",
+  "tap~ sim:line", "wait 2000", "shot 08-tags"
+]

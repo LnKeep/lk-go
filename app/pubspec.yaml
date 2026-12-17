@@ -1,0 +1,104 @@
+name: plc_dashboard
+description: Mobile PLC dashboard - free tag viewer for Allen-Bradley Logix.
+publish_to: 'none'
+version: 1.15.2+51
+
+environment:
+  sdk: ^3.12.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  eip_client:
+    path: ../packages/eip_client
+  modbus_client:
+    path: ../packages/modbus_client
+  s7_client:
+    path: ../packages/s7_client
+  net_scan:
+    path: ../packages/net_scan
+  file_selector: ^1.0.3
+  share_plus: ^10.1.0
+  shared_preferences: ^2.3.0
+  wakelock_plus: ^1.2.8
+  in_app_purchase: ^3.3.0
+  nsd: ^5.0.1
+  url_launcher: ^6.3.0
+  path_provider: ^2.1.0
+
+# path_provider_android 2.3.x moved to jnigen and compiles C via the NDK.
+# The 2.2.x line is pure Kotlin; pinning it keeps the Android build free of
+# any NDK requirement (this app has no native code of its own).
+dependency_overrides:
+  path_provider_android: '>=2.2.0 <2.3.0'
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.3
+  flutter_lints: ^6.0.0
+  shared_preferences_platform_interface: ^2.4.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: assets/icon/app_icon.png
+  adaptive_icon_background: assets/icon/app_icon_background.png
+  adaptive_icon_foreground: assets/icon/app_icon_foreground.png
+  adaptive_icon_foreground_inset: 0
+  web:
+    generate: true
+    image_path: assets/icon/app_icon.png
+    background_color: "#111214"
+    theme_color: "#0E0F11"
+
+flutter:
+  uses-material-design: true
+
+  fonts:
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/Archivo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Archivo-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Archivo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Archivo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Archivo-ExtraBold.ttf
+          weight: 800
+    - family: Archivo Title
+      fonts:
+        - asset: assets/fonts/ArchivoTitle-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ArchivoTitle-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/ArchivoTitle-ExtraBold.ttf
+          weight: 800
+    - family: Archivo Wide
+      fonts:
+        - asset: assets/fonts/ArchivoWide-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/ArchivoWide-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/ArchivoWide-ExtraBold.ttf
+          weight: 800
+    - family: Archivo Display
+      fonts:
+        - asset: assets/fonts/ArchivoDisplay-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/ArchivoDisplay-ExtraBold.ttf
+          weight: 800
+    - family: JetBrains Mono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/JetBrainsMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/JetBrainsMono-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/JetBrainsMono-Bold.ttf
+          weight: 700

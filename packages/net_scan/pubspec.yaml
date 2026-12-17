@@ -1,0 +1,19 @@
+name: net_scan
+description: Multi-protocol PLC network scan - port fingerprinting plus per-protocol identification.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.3.0
+
+dependencies:
+  eip_client:
+    path: ../eip_client
+  modbus_client:
+    path: ../modbus_client
+  s7_client:
+    path: ../s7_client
+
+dev_dependencies:
+  lints: ^4.0.0
+  test: ^1.25.0
