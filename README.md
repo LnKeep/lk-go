@@ -91,8 +91,9 @@ feature notes that are internal design documents, not included here.
 
 LK Go is a maintenance and commissioning tool, not a safety system. A phone is
 not an emergency stop. Writes into a running machine are your responsibility;
-the app checks types and limits, asks for confirmation and releases
-hold-to-run buttons when it loses focus, but it cannot know your machine.
+the app checks types and limits, asks for confirmation on setpoints and
+switches (panel buttons act on the press) and releases hold-to-run buttons when
+it loses focus, but it cannot know your machine.
 
 ## Contributing and security
 
