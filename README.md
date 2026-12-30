@@ -5,8 +5,9 @@ operator panel. It talks straight to the controller on the local network: no
 PLC program changes, no gateway, no cloud, no account.
 
 - **Allen-Bradley Logix** (CompactLogix, ControlLogix) over EtherNet/IP, with
-  the controller's own tag list. **Siemens S7** and **Modbus TCP** with named
-  addresses.
+  the controller's own tag list. **SLC-500 and MicroLogix** on Ethernet, with
+  their data files listed. **Siemens S7** and **Modbus TCP** with named
+  addresses. **PowerFlex** drives, read only.
 - **Network scan**, tag browser, dashboards, operator panel and alarms.
 - **Pro** (one-time in-app purchase): guarded writes and machine history on
   real controllers. The demo line has every Pro feature for free.
@@ -23,8 +24,11 @@ dashboards and operator panels, the HMI preset of a machine, to and from it.
 | Android | [Google Play](https://play.google.com/store/apps/details?id=net.linekeeper.plc_dashboard) |
 | User documentation | [LineKeeper docs: LK Go](https://github.com/LnKeep/linekeeper-docs/blob/main/docs/lk-go.md) |
 | LK On, the device | [lnkeep.tech/on](https://lnkeep.tech/on), docs: [LineKeeper docs: LK On](https://github.com/LnKeep/linekeeper-docs/blob/main/docs/lk-on.md) |
-| Release news | [lnkeep.tech/updates](https://lnkeep.tech/updates?utm_source=github&utm_medium=readme&utm_campaign=lk-go): LK On early access and new releases, at most one email a month |
+| Release news | [lnkeep.tech/updates](https://lnkeep.tech/updates?utm_source=github&utm_medium=readme&utm_campaign=lk-go): new LK On, LK Up and LK Go releases, at most one email a month |
 | Sister project | [LK Up](https://github.com/LnKeep/lk-up), a free maintenance system (CMMS) for plants; shares no code with LK Go |
+
+LineKeeper already has customers. What came out lately and what comes next:
+[status and roadmap](https://github.com/LnKeep/linekeeper-docs/blob/main/docs/roadmap.md).
 
 ## Repository layout
 
